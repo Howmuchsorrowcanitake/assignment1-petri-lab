@@ -39,3 +39,8 @@ Before the simulation begins, the tick() method stores the initial number of mic
 
 **A bug I met and how I fixed it**
 One issue I faced was making sure that microbes did not divide more than once during a single tick. When a microbe divides, a new microbe is added to the Petri dish array. If the loop used the changing number of microbes, newly created microbes could also be processed immediately. I fixed this by saving the initial number of microbes in the `before` variable and using it as the loop limit. This made the simulation behave correctly and prevented unexpected divisions.
+
+
+
+
+(made by Danara Zamanbekova, an Astana IT University student of the IT-2606 group)
