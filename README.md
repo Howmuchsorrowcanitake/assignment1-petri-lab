@@ -3,7 +3,7 @@
 
 ## 1. What the program does
 
-This project is a simple Java simulation of microbes growing in a Petri dish. The `Microbe` class represents an individual microbe that can eat, use energy through metabolism, divide when it has enough energy, and die when its energy reaches zero. The `PetriDish` class stores microbes in an array and manages the simulation through ticks, allowing microbes to live, grow, and reproduce. The `Main` class demonstrates the simulation, while `PetriTests` checks whether the program works correctly in normal, boundary, and invalid cases.
+This project is a Java simulation of microbes growing in a Petri dish. The `Microbe` class represents an individual microbe that eats, uses energy through metabolism, divides when it has enough energy, and dies when its energy reaches 0. The `PetriDish` class stores microbes in an array and manages the simulation through ticks, allowing microbes to live, grow, and reproduce. The `Main` class demonstrates the simulation, while `PetriTests` checks whether the program works correctly in normal, boundary, and invalid cases.
 
 ## 2. How to compile and run
 
@@ -30,13 +30,13 @@ The test program checks different behaviors of the Microbe and PetriDish classes
 
 ## 4. Questions
 
-### Why is there no setter for species, energy, and generation?
+**Why’s there no setter for species, Energy, and generation?**
+There are no public setters for them because they should follow specific rules. 
+Species should not change after a microbe is created because it directly represents its type. Energy must be changed only through methods, including eat(), live(), and divide(), to keep it within valid limits. The generation is updated automatically when a microbe divides; therefore, it should not be modified manually. This helps protect data and ensures the program functions correctly. 
 
-There are no public setters for these fields because they should follow specific rules. Species should not change after a microbe is created because it represents its type. Energy must be changed only through methods such as `eat()`, `live()`, and `divide()` to keep it within valid limits. Generation is updated automatically when a microbe divides, so it should not be changed manually. This helps protect the data and maintain the correct behavior of the program.
+**Why does tick() save before?**
 
-### Why does tick() save `before`?
-
-The `tick()` method saves the initial number of microbes in the variable `before` before starting the simulation. This is important because microbes can divide during a tick and create new microbes. By using the original count, the method processes only the microbes that existed at the beginning of that tick. Newly created microbes will start living and dividing from the next tick. This prevents new microbes from dividing multiple times during the same tick.
+Before the simulation begins, the tick() method stores the initial number of microbes in a variable. This is important because, during a single step (tick), microbes may divide and produce new individuals. By using this initial value, the method processes only those microbes that existed at the start of the current step. Any new microbes will begin to “live” and divide starting from the next step. This prevents new microbes from dividing multiple times within the same step.
 
 ### A bug I met and how I fixed it
 
