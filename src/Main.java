@@ -10,7 +10,7 @@ public class Main {
         Microbe m4 = new Microbe("Bob", "Yeast", 60, 2.0);
         Microbe m5 = new Microbe("Tiny", "Bacteria", 1, 10.0);
 
-        // Invalid input example
+        
         Microbe invalid = new Microbe("", "", -5, 20.0);
 
         System.out.println("Invalid microbe:");
