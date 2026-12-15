@@ -16,7 +16,6 @@ public class PetriTests {
 
     public static void main(String[] args) {
 
-        // Normal cases
         Microbe a = new Microbe("A", "Bacteria", 50, 1.0);
         check("Microbe starts alive", a.isAlive());
 
@@ -29,7 +28,6 @@ public class PetriTests {
         check("Parent energy after division", b.getEnergy() == 40);
         check("Daughter energy after division", daughter.getEnergy() == 40);
 
-        // Boundary cases
         Microbe c = new Microbe("C", "Bacteria", 95, 1.0);
         c.eat(20);
         check("Energy does not exceed 100", c.getEnergy() == 100);
@@ -40,7 +38,6 @@ public class PetriTests {
         Microbe e = new Microbe("E", "Bacteria", 50, 1.0);
         check("Maximum size is accepted", e.setSize(10.0));
 
-        // Invalid cases
         Microbe f = new Microbe("", "", -5, 20.0);
         check("Invalid name gets default", f.getName().equals("microbe"));
         check("Invalid species gets default", f.getSpecies().equals("unknown"));
@@ -50,7 +47,6 @@ public class PetriTests {
         check("Blank name cannot be set", !f.setName("   "));
         check("Invalid size cannot be set", !f.setSize(Double.NaN));
 
-        // PetriDish tests
         PetriDish dish = new PetriDish("Test Dish", 5);
 
         check("Empty dish has zero count", dish.getCount() == 0);
